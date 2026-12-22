@@ -3,9 +3,14 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <meta name="description" content="مُنجِز الدروس | Munjiz Al-Duroos — تنظيم المذاكرة والجدول الأسبوعي ومؤقت التركيز للطلاب.">
+    <meta name="description" content="مُنجِز الدروس | Munjiz Al-Duroos — تنظيم المذاكرة، الجدول الأسبوعي، بالكس الوقت، وتنبيهات الطالب.">
     <meta name="author" content="adham mohamed osman">
+    <meta name="theme-color" content="#2563eb">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="مُنجِز الدروس">
     <title>مُنجِز الدروس | Munjiz Al-Duroos</title>
+    <link rel="manifest" href="data:application/manifest+json;charset=utf-8,%7B%22name%22%3A%22%D9%85%D9%8F%D9%86%D8%AC%D9%90%D8%B2%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3%20%7C%20Munjiz%20Al-Duroos%22%2C%22short_name%22%3A%22%D9%85%D9%8F%D9%86%D8%AC%D9%90%D8%B2%20%D8%A7%D9%84%D8%AF%D8%B1%D9%88%D8%B3%22%2C%22start_url%22%3A%22.%22%2C%22display%22%3A%22standalone%22%2C%22background_color%22%3A%22%23f1f5f9%22%2C%22theme_color%22%3A%22%232563eb%22%2C%22icons%22%3A%5B%7B%22src%22%3A%22data%3Aimage%2Fsvg%2Bxml%3Butf8%2C%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20viewBox%3D%270%200%20512%20512%27%3E%3Crect%20width%3D%27512%27%20height%3D%27512%27%20rx%3D%27110%27%20fill%3D%27%232563eb%27%2F%3E%3Ctext%20x%3D%2750%25%27%20y%3D%2754%25%27%20font-size%3D%27280%27%20text-anchor%3D%27middle%27%20dominant-baseline%3D%27middle%27%20fill%3D%27white%27%3E%F0%9F%93%9A%3C%2Ftext%3E%3C%2Fsvg%3E%22%2C%22sizes%22%3A%22512x512%22%2C%22type%22%3A%22image%2Fsvg%2Bxml%22%7D%5D%7D">
     <style>
         :root {
             --primary: #2563eb;
@@ -16,6 +21,7 @@
             --muted: #64748b;
             --border: #e2e8f0;
             --success: #10b981;
+            --warning: #f59e0b;
             --danger: #ef4444;
         }
         * {
@@ -23,36 +29,58 @@
             margin: 0;
             padding: 0;
             font-family: system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+            -webkit-tap-highlight-color: transparent;
         }
         body {
             background-color: var(--bg);
             color: var(--text);
-            padding-bottom: 40px;
+            padding-bottom: 50px;
             line-height: 1.6;
         }
         header {
             background: linear-gradient(135deg, var(--primary), var(--primary-dark));
             color: white;
-            padding: 20px 16px;
+            padding: 18px 16px;
             text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.12);
         }
         header h1 {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             margin-bottom: 4px;
         }
         header p {
             font-size: 0.85rem;
-            opacity: 0.9;
+            opacity: 0.92;
+        }
+        .header-actions {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-top: 10px;
         }
         .creator-badge {
-            display: inline-block;
             background: rgba(255,255,255,0.18);
-            padding: 4px 14px;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 600;
+        }
+        .notif-btn {
+            background: #ffffff;
+            color: var(--primary-dark);
+            border: none;
+            padding: 6px 14px;
             border-radius: 20px;
             font-size: 0.8rem;
-            margin-top: 8px;
-            font-weight: 600;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+        }
+        .notif-btn.enabled {
+            background: var(--success);
+            color: white;
         }
         nav {
             display: flex;
@@ -64,18 +92,16 @@
             z-index: 100;
             scrollbar-width: none;
         }
-        nav::-webkit-scrollbar {
-            display: none;
-        }
+        nav::-webkit-scrollbar { display: none; }
         .tab-btn {
             flex: 1;
-            min-width: 115px;
-            padding: 14px 10px;
+            min-width: 105px;
+            padding: 13px 8px;
             border: none;
             background: none;
             color: var(--muted);
-            font-size: 0.88rem;
-            font-weight: 600;
+            font-size: 0.85rem;
+            font-weight: 700;
             cursor: pointer;
             border-bottom: 3px solid transparent;
             transition: all 0.2s;
@@ -95,9 +121,7 @@
             display: none;
             animation: fadeIn 0.25s ease;
         }
-        .section.active {
-            display: block;
-        }
+        .section.active { display: block; }
         @keyframes fadeIn {
             from { opacity: 0; transform: translateY(5px); }
             to { opacity: 1; transform: translateY(0); }
@@ -119,16 +143,29 @@
             display: flex;
             flex-direction: column;
             gap: 10px;
-            margin-bottom: 8px;
+            margin-bottom: 10px;
+        }
+        .time-row {
+            display: flex;
+            gap: 8px;
+        }
+        .time-row > div {
+            flex: 1;
+        }
+        label {
+            display: block;
+            font-size: 0.78rem;
+            color: var(--muted);
+            margin-bottom: 4px;
+            font-weight: 600;
         }
         input, select {
             width: 100%;
-            padding: 11px 12px;
+            padding: 10px 12px;
             border: 1px solid var(--border);
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             background: #f8fafc;
-            color: var(--text);
         }
         input:focus, select:focus {
             outline: none;
@@ -141,17 +178,15 @@
             border: none;
             padding: 11px 16px;
             border-radius: 8px;
-            font-size: 0.95rem;
+            font-size: 0.92rem;
             font-weight: 600;
             cursor: pointer;
             text-align: center;
-            transition: background 0.2s;
         }
-        .btn:active {
-            transform: scale(0.98);
-        }
+        .btn:active { transform: scale(0.98); }
         .btn-success { background: var(--success); }
-        .btn-danger { background: var(--danger); padding: 6px 10px; font-size: 0.8rem; }
+        .btn-warning { background: var(--warning); color: #fff; }
+        .btn-danger { background: var(--danger); padding: 6px 10px; font-size: 0.78rem; }
         .btn-outline {
             background: transparent;
             border: 1px solid var(--primary);
@@ -173,6 +208,10 @@
             border: 1px solid var(--border);
             gap: 10px;
         }
+        .item-row.active-box {
+            border: 2px solid var(--success);
+            background: #ecfdf5;
+        }
         .item-row.done span.task-text {
             text-decoration: line-through;
             color: var(--muted);
@@ -185,16 +224,23 @@
             cursor: pointer;
         }
         .badge {
-            font-size: 0.76rem;
+            font-size: 0.75rem;
             background: #dbeafe;
             color: var(--primary-dark);
             padding: 2px 8px;
             border-radius: 6px;
+            font-weight: 700;
+        }
+        .badge-time {
+            font-size: 0.75rem;
+            background: #fef3c7;
+            color: #92400e;
+            padding: 2px 8px;
+            border-radius: 6px;
             font-weight: 600;
-            display: inline-block;
         }
         .timer-display {
-            font-size: 3.5rem;
+            font-size: 3.4rem;
             font-weight: 800;
             text-align: center;
             color: var(--primary-dark);
@@ -206,370 +252,43 @@
             gap: 8px;
             justify-content: center;
             flex-wrap: wrap;
-            margin-bottom: 10px;
         }
-        .guide-step {
-            margin-bottom: 14px;
-            padding-right: 12px;
-            border-right: 3px solid var(--primary);
+        .alert-banner {
+            display: none;
+            position: fixed;
+            top: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 92%;
+            max-width: 500px;
+            background: #1e293b;
+            color: white;
+            padding: 14px 16px;
+            border-radius: 12px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+            z-index: 9999;
+            border-right: 5px solid var(--warning);
         }
-        .guide-step h3 {
-            font-size: 0.98rem;
-            margin-bottom: 4px;
-        }
-        .guide-step p, .guide-step li {
-            font-size: 0.88rem;
-            color: #334155;
-        }
-        .guide-step ul {
-            padding-right: 18px;
-            margin-top: 6px;
-        }
-        .share-box {
-            display: flex;
-            gap: 8px;
-            margin-top: 10px;
-        }
+        .alert-banner h4 { color: var(--warning); margin-bottom: 4px; font-size: 0.95rem; }
+        .alert-banner p { font-size: 0.85rem; margin-bottom: 8px; }
+        .share-box { display: flex; gap: 8px; margin-top: 10px; }
         footer {
             text-align: center;
             margin-top: 24px;
-            font-size: 0.85rem;
+            font-size: 0.84rem;
             color: var(--muted);
-            padding: 0 12px;
         }
         .empty-msg {
             text-align: center;
             color: var(--muted);
-            font-size: 0.9rem;
-            padding: 16px 0;
+            font-size: 0.88rem;
+            padding: 14px 0;
         }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>مُنجِز الدروس | Munjiz Al-Duroos</h1>
-    <p>تنظيم المذاكرة والجدول الأسبوعي ومؤقت التركيز</p>
-    <div class="creator-badge">منشئ البرنامج: adham mohamed osman</div>
-</header>
-
-<nav>
-    <button type="button" class="tab-btn active" onclick="switchTab('tasks', this)">الأجزاء المتبقية والمهام</button>
-    <button type="button" class="tab-btn" onclick="switchTab('schedule', this)">الجدول الأسبوعي</button>
-    <button type="button" class="tab-btn" onclick="switchTab('pomodoro', this)">مؤقت التركيز</button>
-    <button type="button" class="tab-btn" onclick="switchTab('guide', this)">النشر والرابط</button>
-</nav>
-
-<div class="container">
-
-    <div id="tasks" class="section active">
-        <div class="card">
-            <h2>إضافة درس أو مهمة جديدة</h2>
-            <div class="input-group">
-                <input type="text" id="taskSubject" placeholder="اسم المادة (مثال: لغة إنجليزية، تاريخ...)">
-                <input type="text" id="taskTitle" placeholder="الدرس أو الجزء المتبقي (مثال: حل تدريبات الوحدة الأولى)">
-                <button type="button" class="btn" onclick="addTask()">+ إضافة إلى القائمة</button>
-            </div>
-        </div>
-        <div class="card">
-            <h2>قائمة المهام والدروس</h2>
-            <ul id="taskList" class="item-list"></ul>
-        </div>
-    </div>
-
-    <div id="schedule" class="section">
-        <div class="card">
-            <h2>إضافة حصة أو موعد مذاكرة</h2>
-            <div class="input-group">
-                <select id="daySelect">
-                    <option value="السبت">السبت</option>
-                    <option value="الأحد">الأحد</option>
-                    <option value="الإثنين">الإثنين</option>
-                    <option value="الثلاثاء">الثلاثاء</option>
-                    <option value="الأربعاء">الأربعاء</option>
-                    <option value="الخميس">الخميس</option>
-                    <option value="الجمعة">الجمعة</option>
-                </select>
-                <input type="text" id="schedSubject" placeholder="المادة الدراسية">
-                <input type="text" id="schedTime" placeholder="الوقت أو الملاحظة (مثال: 5:00 مساءً - أونلاين)">
-                <button type="button" class="btn" onclick="addSchedule()">+ حفظ في الجدول</button>
-            </div>
-        </div>
-        <div id="scheduleContainer"></div>
-    </div>
-
-    <div id="pomodoro" class="section">
-        <div class="card" style="text-align: center;">
-            <h2>مؤقت التركيز (بومودورو)</h2>
-            <p id="timerModeText" style="color: var(--muted); font-size: 0.9rem;">وقت المذاكرة والتركيز (25 دقيقة)</p>
-            <div class="timer-display" id="timerDisplay">25:00</div>
-            <div class="timer-controls">
-                <button type="button" class="btn btn-success" onclick="startTimer()">بدء</button>
-                <button type="button" class="btn btn-outline" onclick="pauseTimer()">إيقاف مؤقت</button>
-                <button type="button" class="btn btn-outline" onclick="resetTimer(25, 'وقت المذاكرة والتركيز (25 دقيقة)')">25 د مذاكرة</button>
-                <button type="button" class="btn btn-outline" onclick="resetTimer(5, 'وقت الاستراحة القصيرة (5 دقائق)')">5 د راحة</button>
-            </div>
-        </div>
-    </div>
-
-    <div id="guide" class="section">
-        <div class="card">
-            <h2>رابط التطبيق والمشاركة المباشرة</h2>
-            <p style="font-size: 0.88rem; color: var(--muted);">انسخ رابط التطبيق الحالي لمشاركته مع أصدقائك أو إضافته في Google Search Console:</p>
-            <div class="share-box">
-                <input type="text" id="appUrlInput" readonly>
-                <button type="button" class="btn" onclick="copyAppLink()">نسخ الرابط</button>
-            </div>
-            <p id="copyFeedback" style="color: var(--success); font-size: 0.85rem; margin-top: 6px; display: none;">تم نسخ الرابط بنجاح!</p>
-        </div>
-
-        <div class="card">
-            <h2>دليل النشر على الإنترنت والظهور في جوجل</h2>
-            <div class="guide-step">
-                <h3>1. رفع ملف التطبيق على استضافة مجانية</h3>
-                <p>للحصول على رابط مباشر يعمل على جميع الهواتف، ضع ملف <strong>index.html</strong> داخل مجلد وارفعه على إحدى المنصات التالية:</p>
-                <ul>
-                    <li><strong>Netlify Drop:</strong> اسحب المجلد وأفلته في لوحة Netlify للحصول على رابط فوري.</li>
-                    <li><strong>GitHub Pages:</strong> أنشئ مستودعاً جديداً وارفع الملف ثم فعّل Pages من الإعدادات.</li>
-                    <li><strong>Vercel:</strong> ارفع المجلد عبر حسابك لتحصل على رابط سريع ومباشر.</li>
-                </ul>
-            </div>
-            <div class="guide-step">
-                <h3>2. ربط الرابط بـ Google Search Console</h3>
-                <p>أضف الرابط المنشور في أداة مشرفي المواقع من جوجل، وأثبت الملكية، ثم اطلب الفهرسة (Request Indexing).</p>
-            </div>
-            <div class="guide-step">
-                <h3>3. حفظ البيانات محلياً</h3>
-                <p>تُحفظ المهام والجدول في ذاكرة المتصفح (localStorage) على جهاز كل طالب بخصوصية تامة.</p>
-            </div>
-        </div>
-    </div>
-
-</div>
-
-<footer>
-    جميع الحقوق محفوظة &copy; <span id="year"></span> | منشئ البرنامج: <strong>adham mohamed osman</strong>
-</footer>
-
-<script>
-    document.getElementById('year').textContent = new Date().getFullYear();
-
-    function switchTab(tabId, btn) {
-        document.querySelectorAll('.section').forEach(function(sec) {
-            sec.classList.remove('active');
-        });
-        document.querySelectorAll('.tab-btn').forEach(function(b) {
-            b.classList.remove('active');
-        });
-        document.getElementById(tabId).classList.add('active');
-        btn.classList.add('active');
-        if (tabId === 'guide') updateUrlField();
-    }
-
-    var tasks = [];
-    try {
-        tasks = JSON.parse(localStorage.getItem('munjiz_tasks')) || [];
-    } catch (e) {
-        tasks = [];
-    }
-
-    function saveTasks() {
-        try {
-            localStorage.setItem('munjiz_tasks', JSON.stringify(tasks));
-        } catch (e) {}
-    }
-
-    function renderTasks() {
-        var list = document.getElementById('taskList');
-        list.innerHTML = '';
-        if (tasks.length === 0) {
-            list.innerHTML = '<li class="empty-msg">لا توجد مهام مضافة حالياً. أضف درسك الأول بالأعلى!</li>';
-            return;
-        }
-        tasks.forEach(function(task, index) {
-            var li = document.createElement('li');
-            li.className = 'item-row' + (task.done ? ' done' : '');
-            li.innerHTML =
-                '<div class="item-info" onclick="toggleTask(' + index + ')">' +
-                    '<input type="checkbox" ' + (task.done ? 'checked' : '') + ' style="width:18px; height:18px;">' +
-                    '<div>' +
-                        '<span class="badge">' + escapeHtml(task.subject || 'عام') + '</span> ' +
-                        '<span class="task-text" style="margin-right:6px; font-weight:500;">' + escapeHtml(task.title) + '</span>' +
-                    '</div>' +
-                '</div>' +
-                '<button type="button" class="btn btn-danger" onclick="deleteTask(' + index + ')">حذف</button>';
-            list.appendChild(li);
-        });
-    }
-
-    function addTask() {
-        var subject = document.getElementById('taskSubject').value.trim();
-        var title = document.getElementById('taskTitle').value.trim();
-        if (!title) {
-            alert('يرجى كتابة اسم الدرس أو المهمة');
-            return;
-        }
-        tasks.push({ subject: subject, title: title, done: false });
-        saveTasks();
-        document.getElementById('taskSubject').value = '';
-        document.getElementById('taskTitle').value = '';
-        renderTasks();
-    }
-
-    function toggleTask(index) {
-        tasks[index].done = !tasks[index].done;
-        saveTasks();
-        renderTasks();
-    }
-
-    function deleteTask(index) {
-        tasks.splice(index, 1);
-        saveTasks();
-        renderTasks();
-    }
-
-    var schedules = [];
-    try {
-        schedules = JSON.parse(localStorage.getItem('munjiz_schedule')) || [];
-    } catch (e) {
-        schedules = [];
-    }
-
-    function saveSchedules() {
-        try {
-            localStorage.setItem('munjiz_schedule', JSON.stringify(schedules));
-        } catch (e) {}
-    }
-
-    var daysOrder = ['السبت', 'الأحد', 'الإثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة'];
-
-    function renderSchedule() {
-        var container = document.getElementById('scheduleContainer');
-        container.innerHTML = '';
-        if (schedules.length === 0) {
-            container.innerHTML = '<div class="card"><p class="empty-msg">الجدول الأسبوعي فارغ حالياً.</p></div>';
-            return;
-        }
-        daysOrder.forEach(function(day) {
-            var dayItems = [];
-            for (var i = 0; i < schedules.length; i++) {
-                if (schedules[i].day === day) {
-                    dayItems.push({ day: schedules[i].day, subject: schedules[i].subject, time: schedules[i].time, idx: i });
-                }
-            }
-            if (dayItems.length > 0) {
-                var card = document.createElement('div');
-                card.className = 'card';
-                var rowsHtml = dayItems.map(function(item) {
-                    return '<li class="item-row">' +
-                        '<div><strong>' + escapeHtml(item.subject) + '</strong>' +
-                        (item.time ? ' <span style="color:var(--muted); font-size:0.85rem;">(' + escapeHtml(item.time) + ')</span>' : '') +
-                        '</div>' +
-                        '<button type="button" class="btn btn-danger" onclick="deleteSchedule(' + item.idx + ')">حذف</button>' +
-                    '</li>';
-                }).join('');
-                card.innerHTML = '<h2>يوم ' + day + '</h2><ul class="item-list">' + rowsHtml + '</ul>';
-                container.appendChild(card);
-            }
-        });
-    }
-
-    function addSchedule() {
-        var day = document.getElementById('daySelect').value;
-        var subject = document.getElementById('schedSubject').value.trim();
-        var time = document.getElementById('schedTime').value.trim();
-        if (!subject) {
-            alert('يرجى كتابة اسم المادة');
-            return;
-        }
-        schedules.push({ day: day, subject: subject, time: time });
-        saveSchedules();
-        document.getElementById('schedSubject').value = '';
-        document.getElementById('schedTime').value = '';
-        renderSchedule();
-    }
-
-    function deleteSchedule(index) {
-        schedules.splice(index, 1);
-        saveSchedules();
-        renderSchedule();
-    }
-
-    var timerInterval = null;
-    var timeLeft = 25 * 60;
-
-    function updateTimerDisplay() {
-        var mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
-        var secs = String(timeLeft % 60).padStart(2, '0');
-        document.getElementById('timerDisplay').textContent = mins + ':' + secs;
-    }
-
-    function startTimer() {
-        if (timerInterval) return;
-        timerInterval = setInterval(function() {
-            if (timeLeft > 0) {
-                timeLeft--;
-                updateTimerDisplay();
-            } else {
-                clearInterval(timerInterval);
-                timerInterval = null;
-                alert('انتهى الوقت! أحسنت.');
-            }
-        }, 1000);
-    }
-
-    function pauseTimer() {
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
-
-    function resetTimer(minutes, label) {
-        pauseTimer();
-        timeLeft = minutes * 60;
-        document.getElementById('timerModeText').textContent = label;
-        updateTimerDisplay();
-    }
-
-    function updateUrlField() {
-        var urlInput = document.getElementById('appUrlInput');
-        var currentUrl = window.location.href;
-        if (currentUrl.indexOf('file://') === 0 || currentUrl.indexOf('content://') === 0 || currentUrl.indexOf('about:') === 0) {
-            urlInput.value = 'ارفع الملف على Netlify أو GitHub للحصول على رابط ويب';
-        } else {
-            urlInput.value = currentUrl;
-        }
-    }
-
-    function copyAppLink() {
-        var urlInput = document.getElementById('appUrlInput');
-        urlInput.select();
-        urlInput.setSelectionRange(0, 99999);
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText(urlInput.value).then(showCopyFeedback);
-        } else {
-            document.execCommand('copy');
-            showCopyFeedback();
-        }
-    }
-
-    function showCopyFeedback() {
-        var fb = document.getElementById('copyFeedback');
-        fb.style.display = 'block';
-        setTimeout(function() { fb.style.display = 'none'; }, 2500);
-    }
-
-    function escapeHtml(str) {
-        return String(str)
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;');
-    }
-
-    renderTasks();
-    renderSchedule();
-    updateUrlField();
-</script>
-
-</body>
-</html>
+<div id="inAppAlert" class="alert-banner">
+    <h4 id="alertTitle">تنبيه من مُنجِز الدروس</h4>
+    <p id="alertBody"></p>
+    <button class="btn btn-warning" style="padding: 5px 12px; font-size: 0.8rem;" onclick="closeBanner()">حسناً، فهمت</button>
